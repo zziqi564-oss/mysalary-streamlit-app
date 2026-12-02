@@ -2,18 +2,8 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib
-import streamlit as st
-from pathlib import Path
-
-matplotlib.rcParams["figure.dpi"] = 120
-
-uploaded_file = st.file_uploader
-
-if uploaded_file is not None:
-    df_raw = pd.read_excel(uploaded_file)
-else:
-    df_raw = pd.read_excel(Path(__file__).parent / "Salary_Data.xlsx")
-    st.caption
+df_raw = pd.read_excel("Salary_Data.xlsx")
+matplotlib.rcParams['figure.dpi'] = 120
 #删除缺失值
 df = df_raw.dropna().copy()
 #清洗数据
