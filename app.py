@@ -80,7 +80,7 @@ fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
 # Box plot: salary by education
 edu_data = [df[df["Education Level"] == e]["Salary"] for e in edu_order]
-bp = axes[0].boxplot(edu_data, labels=edu_order, patch_artist=True)
+bp = axes[0].boxplot(edu_data, tick_labels=edu_order, patch_artist=True)
 colors = ["#E45756", "#4C78A8", "#F58518", "#72B7B2"]
 for patch, color in zip(bp["boxes"], colors):
     patch.set_facecolor(color)
